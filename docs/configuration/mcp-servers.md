@@ -34,6 +34,12 @@ You don't choose a transport explicitly. The bridge infers it from the shape of 
         "tools": ["get_current_temperature", "get_forecast"]
       }
     },
+    "floo": {
+      "url": "https://api.getfloo.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:FLOO_KEY}"
+      }
+    },
     "remote_streamable_http": {
       "url": "https://example.com/mcp"
     },
@@ -51,6 +57,25 @@ You don't choose a transport explicitly. The bridge infers it from the shape of 
   }
 }
 ```
+
+## Example: Floo (remote Streamable HTTP)
+
+[Floo](https://getfloo.com/docs/guides/mcp) is a remote MCP server that lets an agent build and run production web apps: hosting, Postgres, auth, scheduled jobs and storage, managed through MCP. Add it as a `url` entry (any `url` that does not end in `/sse` uses Streamable HTTP) and pass your Floo API key as a per-server `Authorization` header, keeping the key in the environment with [variable expansion](variable-expansion.md):
+
+```json title="mcp-config.json"
+{
+  "mcpServers": {
+    "floo": {
+      "url": "https://api.getfloo.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:FLOO_KEY}"
+      }
+    }
+  }
+}
+```
+
+Set `FLOO_KEY` to your Floo API key before starting the bridge. Floo's tools are then offered to the model namespaced as `floo.<tool>`, for example `floo.list_apps`. Note that this per-server `headers` entry is for the MCP server itself; it is different from the [upstream headers](cli.md#-upstream-header) sent to Ollama.
 
 ## Fields
 

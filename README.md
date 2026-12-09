@@ -213,6 +213,12 @@ Create an MCP configuration file at `mcp-config.json` with your servers:
         "tools": ["get_current_temperature", "get_forecast"]
       }
     },
+    "floo": {
+      "url": "https://api.getfloo.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:FLOO_KEY}"
+      }
+    },
     "remote_streamable_http": {
       "url": "https://example.com/mcp"
     },
