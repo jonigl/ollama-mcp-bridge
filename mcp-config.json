@@ -11,6 +11,12 @@
       "env": {
         "MCP_LOG_LEVEL": "ERROR"
       }
+    },
+    "floo": {
+      "url": "https://api.getfloo.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:FLOO_KEY}"
+      }
     }
   }
 }
