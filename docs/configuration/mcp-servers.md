@@ -37,6 +37,12 @@ You don't choose a transport explicitly. The bridge infers it from the shape of 
     "remote_streamable_http": {
       "url": "https://example.com/mcp"
     },
+    "health_vietnam": {
+      "url": "https://healthvietnam.com/mcp",
+      "headers": {
+        "User-Agent": "ollama-mcp-bridge/1.0"
+      }
+    },
     "remote_sse": {
       "url": "https://example.com/sse"
     },
@@ -51,6 +57,8 @@ You don't choose a transport explicitly. The bridge infers it from the shape of 
   }
 }
 ```
+
+`health_vietnam` is a keyless public StreamableHTTP example (`12` read-only, Zero-PHI health guides & calculator tools — see [healthvietnam/healthvietnam.com](https://github.com/healthvietnam/healthvietnam.com)).
 
 ## Fields
 
